@@ -22,7 +22,7 @@ export DOCUMENT_RETRIEVAL_LLM_BASE_URL="https://your-openai-compatible-base-url/
 export DOCUMENT_RETRIEVAL_LLM_MODEL="your-chat-model"
 ```
 
-或者使用本地忽略文件：
+也可以使用本地配置文件：
 
 ```bash
 cp app/local_settings.example.py app/local_settings.py
@@ -339,26 +339,6 @@ export DOCUMENT_RETRIEVAL_EMBEDDING_CLEANUP_INTERVAL_SECONDS="86400"
 export DOCUMENT_RETRIEVAL_EMBEDDING_CLEANUP_INITIAL_DELAY_SECONDS="5"
 ```
 
-## GitHub 发布前的安全检查
-
-我已扫描当前 git history，历史中存在过疑似 API key 命中。`.gitignore` 只能防止以后继续提交，不能清除已经存在于历史提交里的内容。
-
-公开发布前请务必：
-
-1. 立即废弃并轮换任何曾经写入仓库的 key。
-2. 使用 `git filter-repo` 或 BFG 清理历史中的敏感内容。
-3. 确认 `app/local_settings.py`、`.env`、`models/`、`output/`、`downloads/` 不会被提交。
-
-当前 `.gitignore` 已忽略：
-
-- `app/local_settings.py`
-- `.env`
-- `models/*`
-- `output/*`
-- `downloads/`
-- `*.egg-info/`
-- `__pycache__/`
-
 ## 测试
 
 ```bash
@@ -366,11 +346,3 @@ pytest
 ```
 
 基础测试不依赖本地 embedding 模型。`models/bge-m3` 不存在或未安装本地 embedding 依赖时，相关测试会自动跳过。
-
-## 当前限制
-
-- 图片扫描表格需要 OCR，目前未实现。
-- PDF 目录页解析仍是 TODO；PDF outline/bookmark 已支持。
-- PDF 段落合并和页眉页脚过滤是启发式规则。
-- EPUB / XLS 是基础实现，复杂边界仍需补充。
-- 默认不引入 FAISS，向量检索使用 NumPy cosine similarity。

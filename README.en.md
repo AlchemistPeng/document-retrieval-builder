@@ -22,7 +22,7 @@ export DOCUMENT_RETRIEVAL_LLM_BASE_URL="https://your-openai-compatible-base-url/
 export DOCUMENT_RETRIEVAL_LLM_MODEL="your-chat-model"
 ```
 
-Or a local ignored settings file:
+Or copy the local settings template:
 
 ```bash
 cp app/local_settings.example.py app/local_settings.py
@@ -339,26 +339,6 @@ export DOCUMENT_RETRIEVAL_EMBEDDING_CLEANUP_INTERVAL_SECONDS="86400"
 export DOCUMENT_RETRIEVAL_EMBEDDING_CLEANUP_INITIAL_DELAY_SECONDS="5"
 ```
 
-## GitHub Security Checklist
-
-I scanned the current git history and found secret-like historical matches. `.gitignore` prevents future accidental commits, but it cannot remove secrets already present in history.
-
-Before publishing publicly:
-
-1. Revoke and rotate any key that may have been committed.
-2. Clean git history with `git filter-repo` or BFG.
-3. Verify that `app/local_settings.py`, `.env`, `models/`, `output/`, and `downloads/` are not committed.
-
-The current `.gitignore` ignores:
-
-- `app/local_settings.py`
-- `.env`
-- `models/*`
-- `output/*`
-- `downloads/`
-- `*.egg-info/`
-- `__pycache__/`
-
 ## Tests
 
 ```bash
@@ -366,11 +346,3 @@ pytest
 ```
 
 Base tests do not require a local embedding model. Tests that need `models/bge-m3` or local embedding dependencies are skipped when unavailable.
-
-## Current Limits
-
-- OCR for scanned table images is not implemented.
-- PDF table-of-contents page parsing is TODO; PDF outlines/bookmarks are supported.
-- PDF paragraph merging and header/footer filtering are heuristic.
-- EPUB / XLS support is basic.
-- FAISS is not required by default; vector search uses NumPy cosine similarity.
