@@ -1,0 +1,6 @@
+name,category,description
+DocumentTree,structure,Tree representation of parsed document blocks
+SectionCard,indexing,Extractive section-level retrieval card
+UnitCard,indexing,Paragraph group or table-level retrieval card
+BM25,search,Lexical retrieval index
+Embedding,search,Local vector index built with bge-m3

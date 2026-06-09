@@ -1,0 +1,53 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Local runtime outputs
+output/*
+!output/.gitkeep
+
+# Local models and large offline bundles
+models/*
+!models/.gitkeep
+downloads/
+
+# Environment and secrets
+.env
+.env.*
+app/local_settings.py
+local_settings.py
+*.pem
+*.key
+
+# Logs
+*.log
+logs/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
